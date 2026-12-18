@@ -77,7 +77,6 @@ cd TPSProject-ShootingRange
 `TPSProject.uproject`를 더블클릭 → 빌드 확인 후 열기 → 레벨 `Lvl_TrainingRange`에서 Play.
 
 ### 패키징 (선택)
-총 모델, 효과음, 애니메이션은 코드에서 경로로 불러오기 때문에 `Config/DefaultGame.ini`의 `DirectoriesToAlwaysCook`에 등록해 두었습니다. 패키징한 빌드에서도 소리와 모델이 그대로 나옵니다.
 
 ```bash
 Engine/Build/BatchFiles/RunUAT.sh BuildCookRun -project=<경로>/TPSProject.uproject \
