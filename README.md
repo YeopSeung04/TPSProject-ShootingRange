@@ -77,6 +77,8 @@ cd TPSProject-ShootingRange
 `TPSProject.uproject`를 더블클릭 → 빌드 확인 후 열기 → 레벨 `Lvl_TrainingRange`에서 Play.
 
 ### 패키징 (선택)
+총 모델, 효과음, 애니메이션은 코드에서 경로로 불러오기 때문에 `Config/DefaultGame.ini`의 `DirectoriesToAlwaysCook`에 등록해 두었습니다. 패키징한 빌드에서도 소리와 모델이 그대로 나옵니다.
+
 ```bash
 Engine/Build/BatchFiles/RunUAT.sh BuildCookRun -project=<경로>/TPSProject.uproject \
   -platform=Mac -clientconfig=Development -build -cook -stage -pak
@@ -106,13 +108,12 @@ Docs/기획서.md          기획서 (기능별 상세 설명)
 | 총기 모델 (SR / DMR / AR) | [Quaternius Ultimate Gun Pack](https://opengameart.org/) (OpenGameArt) | CC0 |
 | 장전 효과음 | OpenGameArt `assaultriflereload1` | CC0 |
 | 마네킹 캐릭터 / 기본 애니메이션 / StarterContent | Unreal Engine 기본 제공 에셋 | Epic 라이선스 (UE 프로젝트 내 사용) |
-| 사격 효과음 (SR / DMR / AR) | 직접 합성 | - |
+| 사격 효과음 (SR / DMR / AR) | 직접 합성 (무기별로 다른 소리) | - |
 
 ## 한계와 알려진 문제
 
 - macOS에서만 테스트했습니다.
 - 개발 빌드 기준이며, 탄도선 등 일부 디버그 표시가 포함됩니다.
-- 사운드는 간단한 합성음이라 실제 총소리와는 다릅니다.
 - 봇 피격 모션은 정면 동작만 사용합니다.
 
 ## 문서
