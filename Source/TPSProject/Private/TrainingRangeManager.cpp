@@ -145,6 +145,8 @@ void ATrainingRangeManager::ToggleMenu()
 	if (bMenuOpen)
 	{
 		MenuRow = 0;
+		if (APlayerController* PCm = UGameplayStatics::GetPlayerController(this, 0))
+			PCm->bShowMouseCursor = true;   // 슬라이더를 마우스로 조절
 		bPausedByMenu = !UGameplayStatics::IsGamePaused(this);
 		if (bPausedByMenu)
 			UGameplayStatics::SetGamePaused(this, true);
@@ -152,6 +154,8 @@ void ATrainingRangeManager::ToggleMenu()
 	else
 	{
 		FTrainingInput::Save();
+		if (APlayerController* PCm = UGameplayStatics::GetPlayerController(this, 0))
+			PCm->bShowMouseCursor = bLobby;   // 로비가 열려 있으면 커서 유지
 		if (bPausedByMenu)
 			UGameplayStatics::SetGamePaused(this, false);
 		bPausedByMenu = false;

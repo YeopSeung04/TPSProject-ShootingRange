@@ -486,11 +486,25 @@ void ATrainingHUD::DrawHUD()
 		Text(TEXT("SENSITIVITY"), PX + 50.f * UI, Base - 24.f * UI, ColDim, 0.4f);
 		Text(TEXT("KEY BINDINGS"), PX + 50.f * UI, RowY(4) - 24.f * UI, ColDim, 0.4f);
 
+		// 마우스: 행에 올리면 선택, 슬라이더 클릭/드래그로 값 조절, 키 행 클릭 = 키 변경, 복원 행 클릭 = 기본값
+		float MouseX = -1.f, MouseY = -1.f;
+		const APlayerController* MPC = GetOwningPlayerController();
+		if (MPC) MPC->GetMousePosition(MouseX, MouseY);
+		const bool bLmb = MPC && MPC->IsInputKeyDown(EKeys::LeftMouseButton);
+		static bool bPrevLmb = false;
+		const bool bLmbEdge = bLmb && !bPrevLmb;
+		bPrevLmb = bLmb;
+		ATrainingRangeManager* MM = const_cast<ATrainingRangeManager*>(M);
 		const TCHAR* SensLabels[4] = {TEXT("일반 감도"), TEXT("조준 감도 (우클릭 길게)"), TEXT("스코프 감도 (우클릭 짧게)"), TEXT("수직 감도 배율")};
 		const float SensVals[4] = {FTrainingInput::General, FTrainingInput::Aim, FTrainingInput::Scope, FTrainingInput::Vertical};
 		for (int32 R = 0; R < ATrainingRangeManager::MenuRowCount; ++R)
 		{
 			const float Y = RowY(R);
+			if (!M->bCapturingKey && MouseX >= PX + 28.f * UI && MouseX <= PX + PW - 28.f * UI && MouseY >= Y - 2.f * UI && MouseY <= Y + RowH - 6.f * UI)
+			{
+				if (!bLmb || R < 4) MM->MenuRow = R;
+				if (bLmbEdge && R >= 4) { MM->MenuRow = R; MM->MenuActivate(); }
+			}
 			const bool bSel = M->MenuRow == R;
 			if (bSel)
 			{
@@ -506,6 +520,13 @@ void ATrainingHUD::DrawHUD()
 				const float V = SensVals[R];
 				const float Frac = bVert ? (V - 0.5f) / 1.5f : V / 100.f;
 				const float TrW = 220.f * UI, TrX = ValX - 70.f * UI - TrW;
+				if (bLmb && !M->bCapturingKey && MouseX >= TrX - 14.f * UI && MouseX <= TrX + TrW + 14.f * UI && MouseY >= Y - 2.f * UI && MouseY <= Y + RowH - 6.f * UI)
+				{
+					const float F = FMath::Clamp((MouseX - TrX) / TrW, 0.f, 1.f);
+					float& Ref = R == 0 ? FTrainingInput::General : (R == 1 ? FTrainingInput::Aim : (R == 2 ? FTrainingInput::Scope : FTrainingInput::Vertical));
+					Ref = bVert ? FMath::RoundToFloat((0.5f + F * 1.5f) * 100.f) / 100.f : FMath::RoundToFloat(F * 100.f);
+					MM->MenuRow = R;
+				}
 				Panel(TrX, Y + 12.f * UI, TrW, 5.f * UI, FLinearColor(ColDim.R, ColDim.G, ColDim.B, 0.35f));
 				Panel(TrX, Y + 12.f * UI, TrW * FMath::Clamp(Frac, 0.f, 1.f), 5.f * UI, bSel ? ColAccent : ColDim);
 				Text(bVert ? FString::Printf(TEXT("%.2f"), V) : FString::Printf(TEXT("%.0f"), V), ValX, Y, bSel ? ColText : ColDim, 0.7f, 2);
@@ -524,7 +545,7 @@ void ATrainingHUD::DrawHUD()
 				Text(TEXT("기본값으로 복원"), PX + 54.f * UI, Y + 2.f * UI, bSel ? ColGold : ColDim, 0.5f);
 			}
 		}
-		Text(TEXT("상하 : 선택     좌우 : 조절     Enter : 키 변경     ESC : 저장 후 닫기"), CXm, PY + PH - 34.f * UI, ColDim, 0.45f, 1);
+		Text(TEXT("마우스 : 슬라이더 드래그/클릭     상하 좌우 : 선택/조절     Enter : 키 변경     ESC : 저장 후 닫기"), CXm, PY + PH - 34.f * UI, ColDim, 0.45f, 1);
 	}
 
 	// 훈련장 Ready 화면: 교전 맵 입장 안내 버튼
