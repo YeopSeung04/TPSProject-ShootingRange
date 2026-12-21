@@ -2,7 +2,7 @@
 
 Unreal Engine 5.8 (C++ + Blueprint)로 만든 **3인칭 사격 훈련장 + 교전 맵**입니다. 가천대학교 기말고사 대체 과제로 제작했습니다.
 
-[kyw04/TPSProject](https://github.com/kyw04/TPSProject) (UE TPS 템플릿)를 기반으로 시작해, 아래 기능을 직접 구현했습니다.
+ (UE TPS 템플릿)를 기반으로 시작해, 아래 기능을 직접 구현했습니다.
 
 ## 주요 기능
 
